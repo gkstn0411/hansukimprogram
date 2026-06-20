@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>대학생 일정 통합관리 서비스 | ClassFlow</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome for Premium Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-mode">
+
+  <!-- ==================== AUTH SECTION ==================== -->
+  <div id="auth-section" class="auth-container">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <span>ClassFlow</span>
+      </div>
+      
+      <!-- Login Form -->
+      <form id="login-form" class="auth-form active">
+        <h2>반가워요! 👋</h2>
+        <p>학사 일정을 한눈에 관리하는 ClassFlow에 로그인하세요.</p>
+        
+        <div class="input-group">
+          <label for="login-email">이메일 주소</label>
+          <div class="input-wrapper">
+            <i class="fa-regular fa-envelope"></i>
+            <input type="email" id="login-email" placeholder="example@korea.ac.kr" required>
+          </div>
+        </div>
+        
+        <div class="input-group">
+          <label for="login-password">비밀번호</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="login-password" placeholder="••••••••" required>
+          </div>
+        </div>
+        
+        <button type="submit" class="btn btn-primary btn-block">로그인</button>
+        
+        <p class="auth-switch">계정이 없으신가요? <a href="#" id="go-signup">회원가입</a></p>
+      </form>
+
+      <!-- Signup Form -->
+      <form id="signup-form" class="auth-form">
+        <h2>새 계정 만들기 ✨</h2>
+        <p>몇 가지 정보만 입력하고 일정을 체계적으로 관리해보세요.</p>
+        
+        <div class="input-group">
+          <label for="signup-name">이름</label>
+          <div class="input-wrapper">
+            <i class="fa-regular fa-user"></i>
+            <input type="text" id="signup-name" placeholder="김한수" required>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="signup-email">이메일 주소</label>
+          <div class="input-wrapper">
+            <i class="fa-regular fa-envelope"></i>
+            <input type="email" id="signup-email" placeholder="example@korea.ac.kr" required>
+          </div>
+        </div>
+        
+        <div class="input-group">
+          <label for="signup-password">비밀번호</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="signup-password" placeholder="8자 이상 입력" minlength="8" required>
+          </div>
+        </div>
+        
+        <button type="submit" class="btn btn-primary btn-block">가입 완료</button>
+        
+        <p class="auth-switch">이미 계정이 있으신가요? <a href="#" id="go-login">로그인</a></p>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ==================== MAIN APP SECTION ==================== -->
+  <div id="app-section" class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <span>ClassFlow</span>
+      </div>
+      
+      <nav class="sidebar-menu">
+        <a href="#" class="menu-item active" data-target="dashboard">
+          <i class="fa-solid fa-chart-pie"></i><span>대시보드</span>
+        </a>
+        <a href="#" class="menu-item" data-target="calendar">
+          <i class="fa-regular fa-calendar-days"></i><span>캘린더 뷰</span>
+        </a>
+        <a href="#" class="menu-item" data-target="courses">
+          <i class="fa-solid fa-book-bookmark"></i><span>수강 과목</span>
+        </a>
+        <a href="#" class="menu-item" data-target="assignments">
+          <i class="fa-solid fa-list-check"></i><span>과제 관리</span>
+        </a>
+        <a href="#" class="menu-item" data-target="exams">
+          <i class="fa-solid fa-pen-to-square"></i><span>시험 일정</span>
+        </a>
+        <a href="#" class="menu-item" data-target="settings">
+          <i class="fa-solid fa-sliders"></i><span>알림 설정</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-profile-summary">
+          <div class="user-avatar" id="sidebar-avatar">KU</div>
+          <div class="user-info-text">
+            <span class="user-name" id="sidebar-username">김한수</span>
+            <span class="user-dept">영어영문학과</span>
+          </div>
+        </div>
+        <button id="logout-btn" class="btn btn-logout">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          <span>로그아웃</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Upper Header Bar -->
+      <header class="main-header">
+        <div class="header-search">
+          <button class="sidebar-toggle" id="sidebar-toggle-btn">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <h2>대학생 일정 통합관리</h2>
+        </div>
+        
+        <div class="header-actions">
+          <!-- Notification Bell -->
+          <div class="notification-bell-container" id="noti-bell-trigger">
+            <i class="fa-regular fa-bell"></i>
+            <span class="noti-badge" id="noti-badge-count">0</span>
+            
+            <!-- Notification Dropdown -->
+            <div class="noti-dropdown" id="noti-dropdown-panel">
+              <div class="noti-dropdown-header">
+                <h3>알림 센터</h3>
+                <button id="mark-all-read-btn">모두 읽음</button>
+              </div>
+              <div class="noti-list" id="noti-list-container">
+                <!-- Notifications dynamically loaded here -->
+                <div class="noti-empty">새로운 알림이 없습니다.</div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="header-user">
+            <span class="header-username" id="header-username-display">김한수 님</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dynamic Views Container -->
+      <div class="content-body">
+        
+        <!-- SECTION 1: DASHBOARD -->
+        <section id="dashboard-section" class="view-section active">
+          <div class="welcome-banner">
+            <div class="banner-text">
+              <h1>안녕하세요, <span id="dash-welcome-name">김한수</span>님! 🎓</h1>
+              <p>오늘도 알차고 체계적인 하루를 시작해 보세요.</p>
+            </div>
+            <div class="date-today" id="dash-date-today">2026년 6월 20일 토요일</div>
+          </div>
+
+          <!-- Dashboard Grid -->
+          <div class="dashboard-grid">
+            <!-- Left Grid: Stats & Circular Progress -->
+            <div class="dash-card stats-card glass-panel">
+              <div class="card-header">
+                <h3><i class="fa-solid fa-chart-line"></i> 학업 진행률</h3>
+              </div>
+              <div class="stats-content">
+                <div class="progress-circle-wrapper">
+                  <svg class="progress-ring" width="160" height="160">
+                    <circle class="progress-ring__background" stroke="rgba(255,255,255,0.06)" stroke-width="12" fill="transparent" r="70" cx="80" cy="80" />
+                    <circle class="progress-ring__circle" id="dash-progress-ring" stroke="url(#gradient-accent)" stroke-width="12" stroke-linecap="round" fill="transparent" r="70" cx="80" cy="80" />
+                    <defs>
+                      <linearGradient id="gradient-accent" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#8b5cf6" />
+                        <stop offset="100%" stop-color="#06b6d4" />
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                  <div class="progress-percentage" id="dash-progress-percent">0%</div>
+                </div>
+                
+                <div class="stats-counters">
+                  <div class="counter-item">
+                    <span class="counter-label">총 과제 수</span>
+                    <span class="counter-val" id="dash-total-assignments">0</span>
+                  </div>
+                  <div class="counter-divider"></div>
+                  <div class="counter-item">
+                    <span class="counter-label">완료한 과제</span>
+                    <span class="counter-val text-success" id="dash-completed-assignments">0</span>
+                  </div>
+                  <div class="counter-divider"></div>
+                  <div class="counter-item">
+                    <span class="counter-label">남은 일정</span>
+                    <span class="counter-val text-warning" id="dash-pending-schedules">0</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Grid: Urgent Deadlines -->
+            <div class="dash-card urgent-card glass-panel">
+              <div class="card-header">
+                <h3><i class="fa-solid fa-hourglass-half"></i> 마감 임박 일정 (D-7 이내)</h3>
+              </div>
+              <div class="urgent-list" id="dash-urgent-list">
+                <!-- Load D-7 tasks/exams here -->
+                <div class="list-empty">현재 마감 임박한 일정이 없습니다. 여유로운 상태입니다! 🎉</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: CALENDAR -->
+        <section id="calendar-section" class="view-section">
+          <div class="section-title-bar">
+            <div>
+              <h1>학사 캘린더</h1>
+              <p>등록된 모든 과제와 시험 일정을 월/주/일 단위로 시각적으로 확인합니다.</p>
+            </div>
+            
+            <div class="calendar-controls">
+              <div class="calendar-view-toggles">
+                <button class="btn btn-toggle active" data-view="month">월별</button>
+                <button class="btn btn-toggle" data-view="week">주별</button>
+                <button class="btn btn-toggle" data-view="day">일별</button>
+              </div>
+              
+              <div class="calendar-navigation">
+                <button class="btn btn-icon" id="cal-prev-btn"><i class="fa-solid fa-chevron-left"></i></button>
+                <span class="calendar-current-date" id="cal-current-date-label">2026년 06월</span>
+                <button class="btn btn-icon" id="cal-next-btn"><i class="fa-solid fa-chevron-right"></i></button>
+                <button class="btn btn-secondary" id="cal-today-btn">오늘</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Calendar Display Grid -->
+          <div class="calendar-container glass-panel" id="calendar-main-grid">
+            <!-- Dynamic calendar grids will render here -->
+          </div>
+          
+          <div class="calendar-legend">
+            <span class="legend-item"><span class="legend-dot priority-high"></span>높은 우선순위 과제</span>
+            <span class="legend-item"><span class="legend-dot priority-normal"></span>보통 우선순위 과제</span>
+            <span class="legend-item"><span class="legend-dot priority-low"></span>낮은 우선순위 과제</span>
+            <span class="legend-item"><span class="legend-dot badge-exam"></span>시험 일정</span>
+            <span class="legend-item"><span class="legend-dot badge-completed"></span>완료된 일정</span>
+          </div>
+        </section>
+
+        <!-- SECTION 3: COURSES -->
+        <section id="courses-section" class="view-section">
+          <div class="section-title-bar">
+            <div>
+              <h1>수강 과목 관리</h1>
+              <p>이번 학기에 수강하는 과목들을 등록하고 관리합니다.</p>
+            </div>
+            <button class="btn btn-primary" id="open-add-course-modal-btn">
+              <i class="fa-solid fa-plus"></i> 새 과목 수강등록
+            </button>
+          </div>
+
+          <div class="courses-grid" id="courses-list-container">
+            <!-- Courses list dynamically rendered -->
+            <div class="list-empty">
+              <i class="fa-solid fa-folder-open"></i>
+              <p>등록된 과목이 없습니다. 먼저 새로운 과목을 등록해 보세요!</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 4: ASSIGNMENTS -->
+        <section id="assignments-section" class="view-section">
+          <div class="section-title-bar">
+            <div>
+              <h1>과제 및 학사일정 관리</h1>
+              <p>과목별로 등록된 과제 목록을 모니터링하고 진행 상태를 기록합니다.</p>
+            </div>
+            <button class="btn btn-primary" id="open-add-assignment-modal-btn">
+              <i class="fa-solid fa-plus"></i> 새 과제 등록
+            </button>
+          </div>
+
+          <!-- Filters & Sorting Bar -->
+          <div class="filter-bar glass-panel">
+            <div class="filter-group">
+              <label for="assign-filter-course">과목 필터</label>
+              <select id="assign-filter-course">
+                <option value="all">전체 과목</option>
+                <!-- courses load here -->
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="assign-filter-status">진행 상태</label>
+              <select id="assign-filter-status">
+                <option value="all">전체 상태</option>
+                <option value="not-started">시작 전</option>
+                <option value="in-progress">진행 중</option>
+                <option value="completed">완료</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="assign-filter-priority">우선순위</label>
+              <select id="assign-filter-priority">
+                <option value="all">전체 우선순위</option>
+                <option value="high">높음</option>
+                <option value="normal">보통</option>
+                <option value="low">낮음</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="assign-sort-by">정렬 기준</label>
+              <select id="assign-sort-by">
+                <option value="due-asc">마감일 다가오는 순 (오름차순)</option>
+                <option value="due-desc">마감일 먼 순 (내림차순)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Assignment List -->
+          <div class="assignments-list-wrapper" id="assignments-list-container">
+            <!-- Loaded list dynamically -->
+          </div>
+        </section>
+
+        <!-- SECTION 5: EXAMS -->
+        <section id="exams-section" class="view-section">
+          <div class="section-title-bar">
+            <div>
+              <h1>시험 일정 관리</h1>
+              <p>중간고사, 기말고사, 수시 퀴즈 등의 시험 일정을 통합 관리합니다.</p>
+            </div>
+            <button class="btn btn-primary" id="open-add-exam-modal-btn">
+              <i class="fa-solid fa-plus"></i> 새 시험일정 등록
+            </button>
+          </div>
+
+          <!-- Exam Grid/List -->
+          <div class="exams-list-wrapper" id="exams-list-container">
+            <!-- Loaded exams dynamically -->
+          </div>
+        </section>
+
+        <!-- SECTION 6: SETTINGS (NOTIFICATIONS) -->
+        <section id="settings-section" class="view-section">
+          <div class="section-title-bar">
+            <div>
+              <h1>알림 설정</h1>
+              <p>과제 및 시험 마감일 누락을 방지하기 위한 자동 알림 생성 옵션을 구성합니다.</p>
+            </div>
+          </div>
+
+          <div class="settings-card glass-panel">
+            <h3><i class="fa-solid fa-circle-info"></i> 마감 알림 타이밍 설정</h3>
+            <p class="settings-desc">일정을 등록하면, 시스템에서 해당 일정을 기점으로 아래 설정한 특정 마감일 시점에 알림 센터에 자동으로 메시지를 발송합니다.</p>
+            
+            <div class="settings-options-list">
+              <div class="toggle-option-item">
+                <div class="option-info">
+                  <span class="option-title">마감 7일 전 알림</span>
+                  <span class="option-desc">마감일 일주일 전에 미리 확인하여 대비할 수 있도록 알림을 보냅니다.</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="setting-d7" checked>
+                  <span class="slider round"></span>
+                </label>
+              </div>
+
+              <div class="toggle-option-item">
+                <div class="option-info">
+                  <span class="option-title">마감 3일 전 알림</span>
+                  <span class="option-desc">본격적으로 학습이나 과제를 완수해야 할 시점에 집중을 위한 알림을 보냅니다.</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="setting-d3" checked>
+                  <span class="slider round"></span>
+                </label>
+              </div>
+
+              <div class="toggle-option-item">
+                <div class="option-info">
+                  <span class="option-title">마감 1일 전 (하루 전) 알림</span>
+                  <span class="option-desc">마감일 직전에 최종 점검할 수 있도록 하루 전에 강력하게 알립니다.</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="setting-d1" checked>
+                  <span class="slider round"></span>
+                </label>
+              </div>
+
+              <div class="toggle-option-item">
+                <div class="option-info">
+                  <span class="option-title">마감 당일 알림</span>
+                  <span class="option-desc">마감일 당일에 오늘 마감하는 일정이 있음을 리마인드합니다.</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="setting-d0" checked>
+                  <span class="slider round"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="settings-actions">
+              <button class="btn btn-primary" id="save-settings-btn"><i class="fa-solid fa-circle-check"></i> 알림 옵션 저장</button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+
+  <!-- ==================== MODAL DIALOGS ==================== -->
+
+  <!-- 1. COURSE FORM MODAL (ADD & EDIT) -->
+  <div class="modal-overlay" id="course-modal">
+    <div class="modal-content glass-panel">
+      <div class="modal-header">
+        <h3 id="course-modal-title">새 과목 등록</h3>
+        <button class="close-modal-btn" data-modal="course-modal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="course-form">
+        <input type="hidden" id="course-id-field">
+        <div class="input-group">
+          <label for="course-name">과목명 *</label>
+          <input type="text" id="course-name" placeholder="영어학개론" required>
+        </div>
+        <div class="input-group">
+          <label for="course-professor">담당 교수명 *</label>
+          <input type="text" id="course-professor" placeholder="홍길동 교수님" required>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-modal="course-modal">취소</button>
+          <button type="submit" class="btn btn-primary">저장하기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. ASSIGNMENT FORM MODAL (ADD & EDIT) -->
+  <div class="modal-overlay" id="assignment-modal">
+    <div class="modal-content glass-panel">
+      <div class="modal-header">
+        <h3 id="assignment-modal-title">새 과제 등록</h3>
+        <button class="close-modal-btn" data-modal="assignment-modal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="assignment-form">
+        <input type="hidden" id="assignment-id-field">
+        
+        <div class="input-group">
+          <label for="assignment-course">해당 과목 *</label>
+          <select id="assignment-course" required>
+            <option value="" disabled selected>과목을 선택하세요</option>
+            <!-- Courses list loaded dynamically -->
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label for="assignment-name">과제/일정명 *</label>
+          <input type="text" id="assignment-name" placeholder="중간 대체 레포트 제출" required>
+        </div>
+
+        <div class="input-group">
+          <label for="assignment-desc">상세 설명</label>
+          <textarea id="assignment-desc" rows="3" placeholder="레포트 작성 시 참고 자료 및 세부 분량 규정 입력"></textarea>
+        </div>
+
+        <div class="modal-grid-2">
+          <div class="input-group">
+            <label for="assignment-due">마감일 *</label>
+            <input type="date" id="assignment-due" required>
+          </div>
+
+          <div class="input-group">
+            <label for="assignment-priority">우선순위 *</label>
+            <select id="assignment-priority" required>
+              <option value="normal" selected>보통</option>
+              <option value="high">높음</option>
+              <option value="low">낮음</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="assignment-status">진행 상태 *</label>
+          <select id="assignment-status" required>
+            <option value="not-started" selected>시작 전</option>
+            <option value="in-progress">진행 중</option>
+            <option value="completed">완료</option>
+          </select>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-modal="assignment-modal">취소</button>
+          <button type="submit" class="btn btn-primary">저장하기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. EXAM FORM MODAL (ADD & EDIT) -->
+  <div class="modal-overlay" id="exam-modal">
+    <div class="modal-content glass-panel">
+      <div class="modal-header">
+        <h3 id="exam-modal-title">새 시험 일정 등록</h3>
+        <button class="close-modal-btn" data-modal="exam-modal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="exam-form">
+        <input type="hidden" id="exam-id-field">
+
+        <div class="input-group">
+          <label for="exam-course">해당 과목 *</label>
+          <select id="exam-course" required>
+            <option value="" disabled selected>과목을 선택하세요</option>
+            <!-- Courses list loaded dynamically -->
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label for="exam-name">시험명 *</label>
+          <input type="text" id="exam-name" placeholder="1차 중간고사" required>
+        </div>
+
+        <div class="modal-grid-2">
+          <div class="input-group">
+            <label for="exam-date">시험 날짜 *</label>
+            <input type="date" id="exam-date" required>
+          </div>
+
+          <div class="input-group">
+            <label for="exam-time">시험 시간 *</label>
+            <input type="time" id="exam-time" required>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-modal="exam-modal">취소</button>
+          <button type="submit" class="btn btn-primary">저장하기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. SCHEDULE DETAIL MODAL (CALENDAR CLICK POPUP) -->
+  <div class="modal-overlay" id="detail-modal">
+    <div class="modal-content glass-panel detail-modal-content">
+      <div class="modal-header">
+        <span class="detail-badge" id="detail-item-type-badge">과제</span>
+        <button class="close-modal-btn" data-modal="detail-modal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="detail-body">
+        <h2 id="detail-item-title">과제 혹은 시험 명칭</h2>
+        <div class="detail-meta-list">
+          <div class="detail-meta-item">
+            <span class="meta-label">과목</span>
+            <span class="meta-value" id="detail-item-course">영어문학</span>
+          </div>
+          <div class="detail-meta-item">
+            <span class="meta-label">날짜/시간</span>
+            <span class="meta-value" id="detail-item-datetime">2026-06-25 14:00</span>
+          </div>
+          <div class="detail-meta-item" id="detail-priority-wrapper">
+            <span class="meta-label">우선순위</span>
+            <span class="meta-value" id="detail-item-priority">보통</span>
+          </div>
+          <div class="detail-meta-item" id="detail-status-wrapper">
+            <span class="meta-label">진행 상태</span>
+            <span class="meta-value" id="detail-item-status">진행 중</span>
+          </div>
+        </div>
+        <hr class="detail-divider">
+        <div class="detail-description-box">
+          <h4>상세 설명</h4>
+          <p id="detail-item-desc">이곳에 과제의 세부 요약 내용이 들어갑니다.</p>
+        </div>
+      </div>
+      <div class="modal-footer detail-modal-footer">
+        <div class="footer-left">
+          <button class="btn btn-danger" id="detail-delete-btn"><i class="fa-solid fa-trash-can"></i> 삭제</button>
+        </div>
+        <div class="footer-right">
+          <button class="btn btn-secondary" data-modal="detail-modal">닫기</button>
+          <button class="btn btn-primary" id="detail-edit-btn"><i class="fa-solid fa-pen-to-square"></i> 수정</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>
